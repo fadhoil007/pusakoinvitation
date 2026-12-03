@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-cinzel: "Cinzel", Georgia, serif;
+  --font-script: "Pinyon Script", cursive;
+  --font-vibes: "Great Vibes", cursive;
+  --font-italiana: "Italiana", serif;
+  --font-grotesk: "Space Grotesk", sans-serif;
+  --font-instrument: "Instrument Serif", serif;
+  --font-fredoka: "Fredoka", sans-serif;
+  --font-caveat: "Caveat", cursive;
+  --font-dmserif: "DM Serif Display", serif;
+
+  --color-rendang: #4a0b0d;
+  --color-gadang: #6b1215;
+  --color-marawa: #a31621;
+  --color-emas: #c9962b;
+  --color-emas-light: #ecd08a;
+  --color-lantak: #17100d;
+  --color-gading: #faf3e6;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.7s ease-out both;
+  --animate-pop: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-twinkle: twinkle 3s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-gading);
+  color: var(--color-lantak);
+  -webkit-font-smoothing: antialiased;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Scrollbar tipis untuk area undangan */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 150, 43, 0.5) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
